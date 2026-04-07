@@ -138,7 +138,7 @@ function LoginPage({ onLogin, onNavigate }) {
     let voters = [];
 
     try {
-      const response = await fetch('http://localhost:8082/api/voters');
+      const response = await fetch('https://evoting-backend-xm0v.onrender.com/api/voters');
       if (!response.ok) throw new Error('Failed to fetch voters');
       voters = await response.json();
     } catch (err) {
@@ -161,7 +161,7 @@ function LoginPage({ onLogin, onNavigate }) {
     }
 
     try {
-      const checkResponse = await fetch(`http://localhost:8082/api/votes/check/${voter.voterId}`);
+      const checkResponse = await fetch(`https://evoting-backend-xm0v.onrender.com/api/votes/check/${voter.voterId}`);
       if (!checkResponse.ok) throw new Error('Failed to check vote status');
 
       const alreadyVoted = await checkResponse.json();
@@ -179,7 +179,7 @@ function LoginPage({ onLogin, onNavigate }) {
     }
 
     try {
-      const otpResponse = await fetch('http://localhost:8082/api/otp/send', {
+      const otpResponse = await fetch('https://evoting-backend-xm0v.onrender.com/api/otp/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: formData.email })
@@ -396,7 +396,7 @@ function OTPVerification({ user, onVerified, onBack }) {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:8082/api/otp/send', {
+      const response = await fetch('https://evoting-backend-xm0v.onrender.com/api/otp/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: user.email })
@@ -427,7 +427,7 @@ function OTPVerification({ user, onVerified, onBack }) {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:8082/api/otp/verify', {
+      const response = await fetch('https://evoting-backend-xm0v.onrender.com/api/otp/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -708,7 +708,7 @@ function VoterPortal({ user, onLogout }) {
   useEffect(() => {
     const fetchCandidates = async () => {
       try {
-        const res = await fetch('http://localhost:8082/api/candidates');
+        const res = await fetch('https://evoting-backend-xm0v.onrender.com/api/candidates');
         if (!res.ok) throw new Error('Failed to fetch candidates');
         const data = await res.json();
         setCandidates(data);
@@ -727,7 +727,7 @@ function VoterPortal({ user, onLogout }) {
     if (!candidate) return;
 
     try {
-      const response = await fetch('http://localhost:8082/api/votes', {
+      const response = await fetch('https://evoting-backend-xm0v.onrender.com/api/votes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -889,7 +889,7 @@ function AdminDashboard({ onLogout }) {
   useEffect(() => {
     const fetchResults = async () => {
       try {
-        const res = await fetch('http://localhost:8082/api/votes/results');
+        const res = await fetch('https://evoting-backend-xm0v.onrender.com/api/votes/results');
         if (!res.ok) throw new Error('Failed to fetch results');
         const data = await res.json();
         setResults(data);
@@ -902,7 +902,7 @@ function AdminDashboard({ onLogout }) {
 
     const fetchVoterCountLater = async () => {
       try {
-        const res = await fetch('http://localhost:8082/api/voters');
+        const res = await fetch('https://evoting-backend-xm0v.onrender.com/api/voters');
         if (!res.ok) throw new Error('Failed to fetch voters');
         const data = await res.json();
         setVoterCount(data.length);
@@ -953,7 +953,7 @@ function AdminDashboard({ onLogout }) {
     };
 
     try {
-      const response = await fetch('http://localhost:8082/api/voters', {
+      const response = await fetch('https://evoting-backend-xm0v.onrender.com/api/voters', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(voterData)
@@ -989,7 +989,7 @@ function AdminDashboard({ onLogout }) {
     const { partySymbolPreview, ...candidateData } = candidateForm;
 
     try {
-      const response = await fetch('http://localhost:8082/api/candidates', {
+      const response = await fetch('https://evoting-backend-xm0v.onrender.com/api/candidates', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(candidateData)
